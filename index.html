@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snipe — Save what you see, find what to buy.</title>
+  <meta name="description" content="An iOS app for Meta Ray-Ban Display glasses. Pinch to save real-world fashion moments. Shoppable matches appear minutes later.">
+  <meta name="theme-color" content="#F5F1EA">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Snipe — Pinterest for real life">
+  <meta property="og:description" content="An iOS app for Meta Ray-Ban Display glasses. Pinch to save outfits you see in the wild. Shop them.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #F5F1EA;
+      --ink: #1A1A1A;
+      --muted: #6E665D;
+      --line: #D8D1C5;
+      --accent: #D87060;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    h1, h2, h3 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    em { font-style: italic; color: var(--ink); }
+
+    /* HERO */
+    .hero { padding: 120px 0 80px; }
+    .wordmark {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 14px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 80px;
+    }
+    .hero h1 {
+      font-size: clamp(48px, 9vw, 96px);
+      margin-bottom: 32px;
+    }
+    .hero h1 .accent {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero .lede {
+      font-size: 20px;
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 48px;
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .status::before {
+      content: '';
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.5; }
+      50%      { opacity: 1; }
+    }
+
+    /* SECTIONS */
+    section { padding: 80px 0; border-top: 1px solid var(--line); }
+    section h2 {
+      font-size: clamp(32px, 5vw, 48px);
+      margin-bottom: 48px;
+    }
+    section .eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    /* HOW IT WORKS */
+    .steps { display: grid; gap: 56px; }
+    .step {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 24px;
+      align-items: baseline;
+    }
+    .step .n {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 72px;
+      font-style: italic;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .step h3 { font-size: 26px; margin-bottom: 8px; }
+    .step p { color: var(--muted); }
+
+    /* PRIVACY */
+    .privacy ul { list-style: none; display: grid; gap: 20px; }
+    .privacy li {
+      padding-left: 32px;
+      position: relative;
+      color: var(--muted);
+    }
+    .privacy li::before {
+      content: '—';
+      position: absolute; left: 0; top: 0;
+      color: var(--accent);
+    }
+    .privacy li strong { color: var(--ink); font-weight: 500; }
+
+    /* WAITLIST */
+    .waitlist { text-align: center; padding: 100px 0; }
+    .waitlist h2 { margin-bottom: 16px; }
+    .waitlist p { color: var(--muted); margin-bottom: 32px; }
+    .waitlist form {
+      display: flex; gap: 8px;
+      max-width: 480px; margin: 0 auto;
+    }
+    .waitlist input {
+      flex: 1;
+      padding: 14px 20px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      font: inherit; color: var(--ink);
+      transition: border-color 150ms;
+    }
+    .waitlist input::placeholder { color: var(--muted); }
+    .waitlist input:focus { outline: none; border-color: var(--accent); }
+    .waitlist button {
+      padding: 14px 28px;
+      border: none;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      font: inherit; font-weight: 500;
+      cursor: pointer;
+      transition: background 150ms;
+    }
+    .waitlist button:hover { background: var(--accent); }
+    .waitlist .note {
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 60px 0;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer .disclosure { max-width: 540px; margin-bottom: 24px; }
+    footer .meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 80px 0 60px; }
+      .wordmark { margin-bottom: 48px; }
+      .step { grid-template-columns: 1fr; gap: 8px; }
+      .step .n { font-size: 56px; }
+      .waitlist form { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="container">
+      <div class="wordmark">Snipe</div>
+      <h1>Snipe what you <span class="accent">see</span>.<br>Shop what you <span class="accent">love</span>.</h1>
+      <p class="lede">An iOS app for Meta Ray-Ban Display glasses. Pinch the Neural Band when you see an outfit you like. We'll handle the rest.</p>
+      <div class="status">Pre-launch — building now</div>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="container">
+      <span class="eyebrow">How it works</span>
+      <h2>Three things, in order.</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="n">1</div>
+          <div>
+            <h3>You see something cool.</h3>
+            <p>Someone walks past in a jacket you love. A friend's outfit. A stranger's bag. Anywhere, anytime.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="n">2</div>
+          <div>
+            <h3>You pinch.</h3>
+            <p>One subtle gesture on the Neural Band. The glasses capture the moment. A small "Saved" appears on the lens for a second. You keep walking.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="n">3</div>
+          <div>
+            <h3>Your phone finds it.</h3>
+            <p>On-device machine learning identifies what you saw and surfaces shoppable matches. A few minutes later, your phone vibrates: <em>"Found 6 matches for your save."</em></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy">
+    <div class="container">
+      <span class="eyebrow">Privacy</span>
+      <h2>The frames stay on your phone.</h2>
+      <ul>
+        <li><strong>Nothing is captured without your pinch.</strong> No background camera. No streaming. No silent collection.</li>
+        <li><strong>All processing happens on the device.</strong> Garment detection, attribute extraction, similarity matching — all on your iPhone, never in the cloud.</li>
+        <li><strong>No facial recognition. Ever.</strong> We identify clothing, not people.</li>
+        <li><strong>No analytics SDKs.</strong> No third-party trackers. Apple's local diagnostics only.</li>
+        <li><strong>Delete anything, anytime.</strong> Removes the frame and the fingerprint together.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="waitlist">
+    <div class="container">
+      <h2>Be one of the first.</h2>
+      <p>Drop your email. We'll let you know when TestFlight opens.</p>
+
+      <!--
+        FORM ACTION: replace the action URL below with your Formspree endpoint.
+        Sign up free at https://formspree.io, create a form, paste its URL here.
+        Until then, the form will not submit anywhere.
+        Or replace the form entirely with a mailto: link if you don't want a form.
+      -->
+      <form action="https://formspree.io/f/REPLACE_WITH_YOUR_FORM_ID" method="POST">
+        <input type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+        <button type="submit">Join</button>
+      </form>
+
+      <p class="note">No spam. One email when we open the beta.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p class="disclosure"><strong>Affiliate disclosure.</strong> Snipe earns a commission when you buy through links in the app. This doesn't change what you pay. It helps keep Snipe free.</p>
+      <div class="meta">
+        <span>© 2026 Snipe. iOS only. Made for Meta Ray-Ban Display.</span>
+        <span><a href="mailto:hello@example.com">Contact</a></span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
